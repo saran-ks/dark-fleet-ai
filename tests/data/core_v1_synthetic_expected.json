@@ -1,0 +1,42 @@
+{
+ "SYNT0000": [
+  "tanker_transit",
+  0.47576101
+ ],
+ "SYNT1000": [
+  "going_dark",
+  0.18853872
+ ],
+ "SYNT2000": [
+  "at_anchor",
+  0.19831941
+ ],
+ "SYNT3000": [
+  "drifting_breakdown",
+  0.43982332
+ ],
+ "SYNT4000": [
+  "going_dark",
+  0.30146754
+ ],
+ "SYNT5000": [
+  "cargo_transit",
+  0.39246894
+ ],
+ "SYNT6000": [
+  "drifting_breakdown",
+  0.14016807
+ ],
+ "SYNT6000B": [
+  "at_anchor",
+  0.1385559
+ ],
+ "SYNT7000": [
+  "tanker_transit",
+  0.3097267
+ ],
+ "SYNT7000B": [
+  "tanker_transit",
+  0.34720752
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "_note": "Aggregate results only. CV = strictly nested out-of-fold Macro-F1 on the labelled source sea (noisy labels). Public = Macro-F1 on the competition's public leaderboard subset (about 30% of the 15,000 target-sea test ships). The private leaderboard result is not confirmed.",
+ "dataset": {
+  "synthetic": true,
+  "classes": 18,
+  "source": {
+   "sea": "Arabian Sea",
+   "period": "Jun-Aug 2026",
+   "labelled_ships": 25000,
+   "messages_approx": 4400000.0
+  },
+  "target_unlabelled": {
+   "sea": "Bay of Bengal",
+   "period": "Oct-Nov 2026",
+   "ships": 25000,
+   "messages_approx": 3000000.0
+  },
+  "target_test": {
+   "sea": "Bay of Bengal",
+   "ships": 15000,
+   "messages_approx": 1800000.0
+  },
+  "label_noise": "about 1 in 10 training labels is wrong (organiser statement)"
+ },
+ "reporting_cadence": {
+  "source_labelled": {
+   "ships": 25000,
+   "median_messages_per_ship": 165.0,
+   "median_interval_s": 769.0
+  },
+  "target_unlabelled": {
+   "ships": 25000,
+   "median_messages_per_ship": 116.0,
+   "median_interval_s": 919.0
+  },
+  "target_test": {
+   "ships": 15000,
+   "median_messages_per_ship": 116.0,
+   "median_interval_s": 927.0
+  }
+ },
+ "feature_groups": {
+  "Kinematics": 56,
+  "Identity, registry and port calls": 48,
+  "Reporting and gaps": 33,
+  "Environment and coast geometry": 30,
+  "Navigation status and 2-hour regimes": 29,
+  "Licences and protected zones": 25,
+  "Fleet-relative ranks": 23,
+  "Encounters with other ships": 15
+ },
+ "n_features": 259,
+ "core": {
+  "cv": {
+   "grouped_sg5": 0.3701,
+   "by_month_time3": 0.3627,
+   "latitude_blocks_lat5": 0.3699
+  },
+  "public": 0.4083,
+  "ablation_sg5": {
+   "extratrees_base_argmax": 0.3375,
+   "stacker_argmax": 0.2663,
+   "stacker_coord": 0.3679,
+   "stacker_shrink": 0.3595,
+   "stacker_robust": 0.368,
+   "stacker_family": 0.3673,
+   "stacker_bag": 0.3701
+  },
+  "prior_shift_sg5": {
+   "argmax": {
+    "none": {
+     "mean": 0.2663,
+     "p05": 0.2663
+    },
+    "lognorm0.5": {
+     "mean": 0.2602,
+     "p05": 0.2302
+    },
+    "lognorm1.0": {
+     "mean": 0.2423,
+     "p05": 0.1884
+    },
+    "rare_x3": {
+     "mean": 0.3095,
+     "p05": 0.3095
+    },
+    "rare_x1/3": {
+     "mean": 0.2284,
+     "p05": 0.2284
+    },
+    "mech_visibility_x3": {
+     "mean": 0.3019,
+     "p05": 0.3019
+    }
+   },
+   "bag": {
+    "none": {
+     "mean": 0.3701,
+     "p05": 0.3701
+    },
+    "lognorm0.5": {
+     "mean": 0.3617,
+     "p05": 0.3479
+    },
+    "lognorm1.0": {
+     "mean": 0.3366,
+     "p05": 0.3032
+    },
+    "rare_x3": {
+     "mean": 0.3686,
+     "p05": 0.3686
+    },
+    "rare_x1/3": {
+     "mean": 0.3593,
+     "p05": 0.3593
+    },
+    "mech_visibility_x3": {
+     "mean": 0.4447,
+     "p05": 0.4447
+    }
+   }
+  },
+  "per_class_f1_sg5": {
+   "stacker_argmax": {
+    "cargo_transit": 0.3176,
+    "tanker_transit": 0.1819,
+    "sanctions_tanker": 0.1739,
+    "at_anchor": 0.1677,
+    "rendezvous_wait": 0.4289,
+    "drifting_breakdown": 0.2522,
+    "trawling": 0.6557,
+    "longlining": 0.0488,
+    "purse_seining": 0.7585,
+    "research_survey": 0.0515,
+    "mpa_fishing": 0.2,
+    "unlicensed_fishing": 0.2076,
+    "fuel_transfer": 0.3134,
+    "catch_transshipment": 0.2535,
+    "rescue_assist": 0.3415,
+    "gps_spoofing": 0.1877,
+    "identity_swap": 0.0325,
+    "going_dark": 0.2209
+   },
+   "stacker_bag": {
+    "cargo_transit": 0.5969,
+    "tanker_transit": 0.5186,
+    "sanctions_tanker": 0.3254,
+    "at_anchor": 0.5601,
+    "rendezvous_wait": 0.3881,
+    "drifting_breakdown": 0.2256,
+    "trawling": 0.657,
+    "longlining": 0.2811,
+    "purse_seining": 0.7346,
+    "research_survey": 0.1727,
+    "mpa_fishing": 0.2291,
+    "unlicensed_fishing": 0.1877,
+    "fuel_transfer": 0.3262,
+    "catch_transshipment": 0.3056,
+    "rescue_assist": 0.3427,
+    "gps_spoofing": 0.3321,
+    "identity_swap": 0.186,
+    "going_dark": 0.293
+   }
+  }
+ },
+ "full_ensemble": {
+  "cv": {
+   "grouped_sg5": 0.3776,
+   "by_month_time3": 0.368,
+   "latitude_blocks_lat5": 0.3748
+  },
+  "public": 0.4229,
+  "families": 9
+ },
+ "progression_note": "Each stage changed the best public configuration. cv_sg5 is null where only paired differences were recorded.",
+ "progression": [
+  {
+   "stage": "Stacked LightGBM + flags + decision layer",
+   "public": 0.399,
+   "cv_sg5": 0.3667
+  },
+  {
+   "stage": "ExtraTrees base (core model)",
+   "public": 0.4083,
+   "cv_sg5": 0.3701
+  },
+  {
+   "stage": "+ tabular/CNN neural family (2-family blend)",
+   "public": 0.4159,
+   "cv_sg5": 0.3751
+  },
+  {
+   "stage": "Six-family decision-level ensemble",
+   "public": 0.4197,
+   "cv_sg5": null
+  },
+  {
+   "stage": "+ TabPFN-v2 family (dropped at the next step)",
+   "public": 0.4208,
+   "cv_sg5": null
+  },
+  {
+   "stage": "Six families + elapsed-time attention hybrid",
+   "public": 0.4215,
+   "cv_sg5": 0.3767
+  },
+  {
+   "stage": "+ cadence-thinned attention",
+   "public": 0.4217,
+   "cv_sg5": 0.3769
+  },
+  {
+   "stage": "+ GCE noise-robust attention (full ensemble)",
+   "public": 0.4229,
+   "cv_sg5": 0.3776
+  }
+ ],
+ "trajectory_case_study": {
+  "baseline": {
+   "cv": [
+    0.3782,
+    0.3693,
+    0.376
+   ],
+   "public": 0.4226
+  },
+  "drift_residual_all_features": {
+   "cv_delta": [
+    0.0054,
+    0.0024,
+    0.0031
+   ],
+   "public": 0.4136,
+   "test_predicted_drifting": 713,
+   "baseline_test_predicted_drifting": 540
+  },
+  "drift_residual_cadence_stable_features": {
+   "cv_delta": [
+    0.0045,
+    0.0017,
+    0.0022
+   ],
+   "public": 0.4178,
+   "test_predicted_drifting": 553
+  },
+  "_note": "Baseline is a ten-family variant of the full ensemble. CV order: grouped, by month, latitude."
+ }
+}

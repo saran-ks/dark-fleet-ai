@@ -1,0 +1,24 @@
+{
+ "dark-fleet-core-v1": {
+  "version": "1.0.0",
+  "description": "ExtraTrees base (400 trees) -> multinomial logistic-regression stacker -> bagged Macro-F1 decision weights",
+  "files": {
+   "extratrees.joblib.gz": {
+    "sha256": "6e63253e4d46049efd8786c400556d79db149e5e5cb45df33e8f19f80e210faa",
+    "bytes": 112008316
+   },
+   "stacker.joblib": {
+    "sha256": "3b44ffcd1b45d8a780dcc2dc0402dbd4d10d9aa008ad25ce597aa2ba656b18d4",
+    "bytes": 6166
+   },
+   "feature_schema.json": {
+    "sha256": "70342e0c8bd21dde8ad9d6bd2ba2330db826f51b87051de70554dd616a8bb455",
+    "bytes": 5382
+   },
+   "manifest.json": {
+    "sha256": "2536f0899b486a42399a280860a078f966398cb1e6b005a9bfa937776005f6ae",
+    "bytes": 1703
+   }
+  }
+ }
+}

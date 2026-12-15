@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dark-fleet"
+version = "1.0.0"
+description = "Vessel behaviour classification from AIS tracks under geographic domain shift"
+readme = "README.md"
+authors = [{ name = "saran-ks" }]
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+requires-python = ">=3.11,<3.12"
+# Pinned: the trained model files are pickled scikit-learn objects tied to these library versions.
+dependencies = [
+    "numpy==2.4.6",
+    "pandas==3.1.2",
+    "polars==2.2.0",
+    "pyarrow==26.0.1",
+    "scikit-learn==1.9.1",
+    "scipy==1.17.1",
+    "joblib==1.6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+figures = ["matplotlib==3.11.2"]
+
+[project.scripts]
+dark-fleet = "dark_fleet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["model: needs the trained core model bundle (set DARK_FLEET_MODEL_DIR)"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B905", "E731"]
+
+[tool.setuptools.package-data]
+dark_fleet = ["bundles.json"]
